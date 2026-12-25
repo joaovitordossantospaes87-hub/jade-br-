@@ -27,7 +27,7 @@ Tudo o que a Jade faz e como usar, no **Anbernic RG35XX H**.
 - **Ports**: só jogos. O **PortMaster** e o **mono** (para jogos como Stardew Valley e Celeste) já vêm instalados: no primeiro boot a Jade instala os dois sozinha (espere um ou dois minutos antes de abrir um Port).
 
 ## 4. Pôr jogos no console
-- **Pelo Wi-Fi**: MENU > Conexões > Transferência de arquivos. Abra o endereço que aparecer no navegador do PC ou do celular e arraste os jogos.
+- **Pelo Wi-Fi**: MENU > Conexões > **Transferir Wi-Fi**. Abra o endereço que aparecer no navegador do PC ou do celular e arraste os jogos.
 - **Pelo cartão**: coloque as ROMs em `Roms/<console>` (ex.: `Roms/GBA`, `Roms/SNES`) e os Ports em `Roms/Ports`.
 - A Jade **nunca apaga** seus jogos sozinha.
 
