@@ -1,0 +1,42 @@
+# Publica uma versão da Jade BR: o Claude envia as partes para o ramo
+# "publicar" (o GitHub não aceita arquivos acima de 100 MB numa pasta), este
+# robô junta as partes, cria a Release (que o console lê para se atualizar)
+# e apaga o ramo depois.
+name: Publicar versão
+on:
+  push:
+    branches: [publicar]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: publicar
+      - name: Juntar as partes
+        run: |
+          set -eu
+          VER=$(cat envio/versao.txt)
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          mkdir saida
+          for p in envio/*.parte0; do
+            [ -e "$p" ] || continue
+            base=$(basename "$p" .parte0)
+            cat $(ls envio/"$base".parte* | sort -V) > "saida/$base"
+          done
+          for f in envio/*; do
+            case "$f" in *.parte[0-9]*|envio/versao.txt|envio/notas.md) ;; *) cp "$f" saida/ ;; esac
+          done
+          cd saida && sha256sum -c ../envio/SHA256SUMS && ls -l
+      - name: Criar a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release delete "v$VER" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v$VER" saida/* --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Jade BR $VER" --notes-file envio/notas.md --latest
+      - name: Apagar o ramo de envio
+        run: git push origin --delete publicar
