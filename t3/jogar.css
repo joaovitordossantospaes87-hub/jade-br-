@@ -1,0 +1,84 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Jade BR: a pagina de quem joga junto. Deitado, o jogo no meio e o controle
+ * dos lados; em pe, o jogo em cima e o controle embaixo. */
+:root { --lima: #ffd640; --limaesc: #281e00; --jade: #22d391; --verm: #ff5a5f; --laranja: #ffa53d; --azul: #4cb2ff; --claro: #f2fbf6; --fraco: rgba(242, 251, 246, .62); --painel: rgba(4, 26, 20, .72); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { position: fixed; inset: 0; overflow: hidden; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+body { color: var(--claro); font: 600 15px/1.35 Lexend, "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(120% 90% at 50% 0, #0d5a42 0, #063324 48%, #03170f 100%); }
+/* As linhas finas do fundo da Jade, andando devagar */
+body::before { content: ""; position: absolute; inset: -60px; opacity: .5; background: repeating-linear-gradient(118deg, rgba(255, 255, 255, .055) 0 1px, transparent 1px 44px); animation: anda 14s linear infinite; }
+@keyframes anda { to { transform: translate(49.800px, 0); } }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; touch-action: none; }
+
+#mesa { position: absolute; inset: 0; display: grid; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  grid-template: "esq palco dir" 1fr / minmax(148px, 1fr) minmax(0, auto) minmax(148px, 1fr); }
+#palco { grid-area: palco; display: grid; place-items: center; min-width: 0; min-height: 0; width: min(calc(100vw - 296px), calc(100vh * 4 / 3)); }
+#tela { display: block; border-radius: 12px; background: #000; box-shadow: 0 10px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .06); }
+#barra { position: absolute; z-index: 2; top: calc(6px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 4px 5px 4px 13px; border-radius: 22px; background: var(--painel);
+  transition: opacity .35s; white-space: nowrap; font-size: 13px; }
+#barra button { width: 34px; height: 34px; border-radius: 17px; display: grid; place-items: center; }
+#barra button:active { background: rgba(255, 255, 255, .18); }
+#barra [aria-pressed="true"] { background: var(--lima); color: var(--limaesc); }
+#barra svg { width: 21px; height: 21px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#barra .on, #barra .off { fill: none; }
+#bsom[aria-pressed="true"] .off, #bsom[aria-pressed="false"] .on { display: none; }
+#quem { display: flex; align-items: center; gap: 7px; margin-right: 4px; max-width: 42vw; }
+#quem b { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+#quem i { flex: none; width: 9px; height: 9px; border-radius: 5px; background: var(--laranja); }
+[data-estado="joga"] #quem i { background: #5be487; box-shadow: 0 0 9px #5be487; }
+.quieto #barra { opacity: 0; pointer-events: none; }
+
+.lado { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 8px; min-width: 0; }
+#esq { grid-area: esq; } #dir { grid-area: dir; }
+.ombros, .meio { display: flex; gap: 8px; justify-content: center; }
+.t { min-width: 60px; height: 42px; padding: 0 12px; border-radius: 13px; background: rgba(255, 255, 255, .11); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 3px 0 rgba(0, 0, 0, .32); font-weight: 700; letter-spacing: .3px; }
+.t.p { height: 32px; min-width: 54px; border-radius: 16px; font-size: 11px; }
+.roda { position: relative; width: min(140px, 40vh); aspect-ratio: 1; touch-action: none; }
+#cruz svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .3)); }
+#cruz .base { fill: rgba(255, 255, 255, .13); stroke: rgba(255, 255, 255, .13); }
+#cruz [data-d] { fill: rgba(255, 255, 255, .6); transition: transform .08s; transform-origin: center; }
+#cruz [data-d].on { fill: var(--lima); transform: scale(1.12); }
+.alav { border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .05) 0 38%, rgba(255, 255, 255, .13) 100%); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .12); }
+.alav i { position: absolute; left: 27%; top: 27%; width: 46%; height: 46%; border-radius: 50%; background: radial-gradient(circle at 38% 30%, #38c893, #056243); box-shadow: 0 6px 14px rgba(0, 0, 0, .45), inset 0 0 0 3px rgba(255, 255, 255, .14); }
+.alav.on i { background: radial-gradient(circle at 38% 30%, #ffe88a, #d49a10); }
+.f { position: absolute; width: 38%; height: 38%; border-radius: 50%; font-size: 20px; font-weight: 700; color: #06231a; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45), 0 4px 0 rgba(0, 0, 0, .35); transition: transform .06s; }
+.f.x { left: 31%; top: 0; background: var(--azul); } .f.y { left: 0; top: 31%; background: var(--laranja); }
+.f.a { right: 0; top: 31%; background: var(--jade); } .f.b { left: 31%; bottom: 0; background: var(--verm); }
+.f.on, .t.on { transform: translateY(3px) scale(.95); filter: brightness(1.18); box-shadow: 0 0 0 4px rgba(255, 255, 255, .34); }
+.t.on { background: var(--lima); color: var(--limaesc); }
+
+@media (orientation: portrait) {
+  #mesa { grid-template: "palco palco" auto "esq dir" 1fr / 1fr 1fr; padding-top: calc(env(safe-area-inset-top) + 50px); }
+  #palco { width: 100vw; }
+  #tela { border-radius: 0; }
+  .lado { justify-content: space-evenly; padding: 14px 6px calc(14px + env(safe-area-inset-bottom)); }
+  .roda { width: min(42vw, 26vh); }
+  .t { min-width: 19vw; height: 46px; }
+  .quieto #barra { opacity: 1; pointer-events: auto; }
+  /* sobre o jogo, com o controle livre embaixo */
+  #recado { bottom: auto; top: calc(env(safe-area-inset-top) + 50px); height: 75vw; padding: 8px; }
+  .joia { width: 44px; height: 44px; margin-bottom: 4px; }
+  .cartao { padding: 14px 18px; }
+}
+/* Um computador: o jogo grande, e as teclas no lugar dos botoes */
+@media (hover: hover) and (pointer: fine) {
+  .lado { opacity: .85; }
+}
+
+#recado { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; padding: 20px; pointer-events: none; transition: opacity .3s; }
+[data-estado="joga"] #recado { opacity: 0; visibility: hidden; }
+.cartao { width: min(320px, 74vw); padding: 20px 20px 18px; text-align: center; border-radius: 24px; background: rgba(3, 24, 18, .9); box-shadow: 0 18px 60px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .09); }
+.joia { width: 58px; height: 58px; margin-bottom: 8px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5)); animation: boia 3.200s ease-in-out infinite; }
+@keyframes boia { 50% { transform: translateY(-5px) rotate(4deg); } }
+h1 { font-size: 20px; line-height: 1.2; }
+#texto { margin-top: 6px; color: var(--fraco); font-weight: 500; }
+#porta { display: flex; gap: 9px; justify-content: center; margin-top: 14px; pointer-events: auto; }
+#porta input { width: 46px; height: 56px; text-align: center; font: 700 26px/1 inherit; font-family: inherit; color: #036a47; background: #fff; border: 3px solid transparent; border-radius: 13px; user-select: text; -webkit-user-select: text; touch-action: auto; }
+#porta input:focus { outline: none; border-color: var(--lima); }
+#girando { display: none; width: 26px; height: 26px; margin: 14px auto 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .16); border-top-color: var(--lima); animation: gira .9s linear infinite; }
+[data-estado="ligando"] #girando, [data-estado="espera"] #girando { display: block; }
+@keyframes gira { to { transform: rotate(1turn); } }
+@media (max-height: 330px) { .joia { display: none; } .t { height: 34px; } .t.p { height: 27px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; } }
