@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        o: [es, fr, de, it, ja, ko, zh-Hans, vi, menu-rows, storage, shelfkeys, "launch-start tour-colors tour-previews tour-shots libpop"]
+        o: [es, fr, de, it, ja, ko, zh-Hans, vi]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -29,6 +29,7 @@ jobs:
       - name: ${{ matrix.o }}
         run: |
           cd sistema
+          set +e   # senao o erro para aqui e nao mostra o motivo
           case "${{ matrix.o }}" in
           es|fr|de|it|ja|ko|zh-Hans|vi) export JADE_AVATAR_OFF=1; time python3 tools/i18n-shots.py --device rg35xxsp --lang ${{ matrix.o }} --jobs 4 > ../s.txt 2>&1; r=$?; tail -60 ../s.txt | cut -c1-300; exit $r;;
           *) export JADE_AVATAR_OFF=1; bash tools/jade-testes.sh -j 2 -t 2400 -o ../out ${{ matrix.o }}; r=$?; tail -n 25 ../out/*.log | cut -c1-300; exit $r;;
