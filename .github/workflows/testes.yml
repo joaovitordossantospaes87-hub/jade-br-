@@ -1,0 +1,22 @@
+name: testes
+on:
+  push:
+    branches: [testes]
+permissions:
+  contents: read
+jobs:
+  longe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: bibliotecas
+        run: sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libsdl2-2.0-0 libsdl2-ttf-2.0-0 libopus0 libturbojpeg >/dev/null && ldd t4/x86/jadever t4/x86/jadetela | grep -i "not found" || echo tudo aqui
+      - name: o outro console
+        run: |
+          . t4/codigos.sh
+          python3 t4/corre.py sala $SALA_DA_NUVEM $SEG > sala.txt 2>&1 &
+          timeout 960 python3 t4/corre.py visita $SALA_DO_CONSOLE $SEG
+          wait
+          echo ----
+          cat sala.txt

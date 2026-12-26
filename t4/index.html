@@ -1,0 +1,65 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- Jade BR: quem joga junto um Port do console, no celular ou no computador:
+     a tela do jogo e o controle do jogador (src/jadetela/main.c). -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#04231a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Jogar Junto</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="jogar.css">
+</head>
+<body data-estado="ligando">
+<main id="mesa">
+  <div id="palco"><canvas id="tela" width="640" height="480"></canvas></div>
+
+  <header id="barra">
+    <span id="quem"><i></i><b id="nome"></b></span>
+    <button id="bsom" type="button" aria-pressed="false" aria-label="Som">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button id="bana" type="button" aria-pressed="false" aria-label="Analógico">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" class="on"/><circle cx="12" cy="12" r="3.500"/></svg></button>
+    <button id="bcheia" type="button" aria-label="Tela cheia">
+      <svg viewBox="0 0 24 24"><path class="on" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+
+  <section id="esq" class="lado" aria-label="Direcional">
+    <div class="ombros"><button class="t" data-b="12">L2</button><button class="t" data-b="10">L1</button></div>
+    <div id="cruz" class="roda" data-tipo="cruz">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path class="base" d="M36 8a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v28h28a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H64v28a6 6 0 0 1-6 6H42a6 6 0 0 1-6-6V64H8a6 6 0 0 1-6-6V42a6 6 0 0 1 6-6h28z"/>
+        <path data-d="4" d="m50 11 9 13H41z"/><path data-d="5" d="m50 89 9-13H41z"/><path data-d="6" d="m11 50 13-9v18z"/><path data-d="7" d="m89 50-13-9v18z"/>
+      </svg>
+    </div>
+    <div id="alav" class="roda alav" data-eixo="0" hidden><i></i></div>
+    <div class="meio"><button class="t p" data-b="2">SELECT</button><button class="t p l3" data-b="14" hidden>L3</button></div>
+  </section>
+
+  <section id="dir" class="lado" aria-label="Botões">
+    <div class="ombros"><button class="t" data-b="11">R1</button><button class="t" data-b="13">R2</button></div>
+    <div id="face" class="roda">
+      <button class="f x" data-b="9">X</button><button class="f y" data-b="1">Y</button><button class="f a" data-b="8">A</button><button class="f b" data-b="0">B</button>
+    </div>
+    <div id="alav2" class="roda alav" data-eixo="2" hidden><i></i></div>
+    <div class="meio"><button class="t p l3" data-b="15" hidden>R3</button><button class="t p" data-b="3">START</button></div>
+  </section>
+</main>
+
+<section id="recado" role="status">
+  <div class="cartao">
+    <svg class="joia" viewBox="0 0 120 120" aria-hidden="true"><path fill="#0a7a50" d="M35 6h50l29 29v50l-29 29H35L6 85V35z"/><path fill="#12a86c" d="M35 6h50L74 34H46z"/><path fill="#2ed190" d="M6 35 35 6l11 28-12 12z"/><path fill="#1bbd7c" d="M6 35l28 11v28L6 85z"/><path fill="#078a58" d="M114 35 85 6 74 34l12 12zM114 85l-28-11V46l28-11z"/><path fill="#056a43" d="M35 114h50L74 86H46z"/><path fill="#0b9660" d="m6 85 29 29 11-28-12-12z"/><path fill="#057048" d="m114 85-29 29-11-28 12-12z"/><path fill="#19b878" d="M46 34h28l12 12v28L74 86H46L34 74V46z"/><path fill="#7ff0c0" opacity=".55" d="m40 44 30-10H46L36 45z"/></svg>
+    <h1 id="titulo"></h1>
+    <p id="texto"></p>
+    <form id="porta" autocomplete="off" hidden>
+      <input inputmode="numeric" maxlength="1" aria-label="1"><input inputmode="numeric" maxlength="1" aria-label="2"><input inputmode="numeric" maxlength="1" aria-label="3"><input inputmode="numeric" maxlength="1" aria-label="4">
+    </form>
+    <div id="girando"></div>
+  </div>
+</section>
+<script src="jogar.js"></script>
+</body>
+</html>
